@@ -40,4 +40,4 @@ The reason for this sequence, is that un-pausing is the only way we *know* that 
 #### Problems:
 
 * A very short demo *might* be inclined to exit if it's far beyond the end of the data. None of the examples does this, though, so perhaps it's not a real problem. But perhaps a sequence of short row-jumps are more reasonable? For instance, the editor should never repeats the same row. Perhaps the client can use a repeated row 0 jump to detect an upgrade-attempt?
-* There's still no capability-negotiation or change of data-model here. But I think we should "just" replace the whole protocol at this point, to emit lists of quadratic polynomial segments. See commit https://github.com/kusma/rocket/commit/e814fd1a0e8ec7c53409a17b101c9ce386e25a31 for some code for computing this.
+* There's still no capability-negotiation or change of data-model here. But I think we should "just" replace the whole protocol at this point, to emit lists of quadratic polynomial segments. See commit [e814fd1](https://github.com/kusma/rocket/commit/e814fd1a0e8ec7c53409a17b101c9ce386e25a31) for some code for computing this.
