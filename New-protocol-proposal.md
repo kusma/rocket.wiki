@@ -30,16 +30,18 @@ E: <0x04, 0x01> # pause
 E: <0x03, 0x00, 0x00, 0x00, 0x00> # set row 0
 E: <0x03, 0x00, 0x00, 0x00, 0x00> # re-set row 0 (now the client should know there's something strange going on)
 E: <0x04, 0x00> # un-pause
-C: <0x03, 0xFF, 0xFF, 0xFF, 0xFF> # set row ("Yep, I'm capable")
+C: <0x03, 0xDE, 0xAD, 0xBE, 0xEF> # set row ("Let's upgrade!")
 ... <new handshake details>
 E: <0x04, 0x01> # pause
 E: <0x03, 0xRR, 0xRR, 0xRR, 0xRR> # set real row
 ```
 
-The reason for this sequence, is that un-pausing is the only way we *know* that the demo will respond with something. And if the response-row is not around where we expect it to (because we set a totally bogus row)
+The reason for this sequence, is that un-pausing is the only way we *know* that the demo will respond with something, so we don't have to define some sort of timeout. And if client responds with a set-row that is not around where we expect it to, we know that the client is speaking with us on a "secret" channel ;)
 
 ### Problems:
 
 There's still no capability-negotiation or change of data-model here. But I think we should "just" replace the whole protocol at this point, to emit lists of quadratic polynomial segments. See commit [e814fd1](https://github.com/kusma/rocket/commit/e814fd1a0e8ec7c53409a17b101c9ce386e25a31) for some code for computing this.
 
 Alternatively, we could just have the client report its capabilities to the editor, and vice versa, and just extend the command-set based on those.
+
+I kinda would like new commands, so 
