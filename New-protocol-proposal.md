@@ -44,4 +44,4 @@ There's still no capability-negotiation or change of data-model here. But I thin
 
 Alternatively, we could just have the client report its capabilities to the editor, and vice versa, and just extend the command-set based on those.
 
-I kinda would like new commands, so 
+I kinda would like new commands, so we can encode the command-length and ignore unrecognized commands. But it would also mean more code-churn (in all clients).
